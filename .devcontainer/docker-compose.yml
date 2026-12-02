@@ -7,6 +7,11 @@ services:
     working_dir: /workspace
     stdin_open: true
     tty: true
+    # Watch/use Claude's browser at http://localhost:6080/vnc.html.
+    # Bound to 127.0.0.1 so only this computer can open it. Needs
+    # `docker compose run --service-ports` (see README).
+    ports:
+      - "127.0.0.1:6080:6080"
 
 volumes:
   claude-home:

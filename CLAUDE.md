@@ -98,3 +98,29 @@ look:
 - Put each fact in one place and point to it from the others. Don't copy
   counts or details that drift (e.g. how many demo games exist). History
   belongs in `git log`, not in "this used to…" notes.
+
+## Using the browser
+
+The container's Chromium (README "Claude's browser") is signed in as the
+owner, so it can do anything their accounts can. The rules above apply in it
+exactly as they do in a terminal, plus:
+- **Logins are the owner's.** On any sign-in, 2-factor, CAPTCHA or "confirm
+  it's you" screen, stop and ask them to do it in the window. Never type,
+  autofill or store a password, and never read cookies, tokens or the
+  browser profile on disk.
+- **Never open, reveal or copy a secret.** That means Supabase's API-keys
+  and database-password pages (the service-role key, the DB password, and
+  the reset buttons there), GitHub's Actions secrets and deploy-key pages,
+  and any "show/copy token" button. If a task needs one, tell the owner
+  which page and steps, and let them do it.
+- **Supabase SQL editor: reading only.** No `INSERT`, `UPDATE`, `DELETE`,
+  `DROP`, `ALTER` or `TRUNCATE` there. Schema changes still go through
+  `supabase/migrations/`. The same goes for the Table Editor: don't edit or
+  delete rows by hand.
+- **No account-level or irreversible settings** without the owner saying
+  yes to that specific change: deleting or renaming projects or repos,
+  pausing a project, changing billing, members or permissions, branch
+  protection, Pages/domain settings, or anything in
+  `TomAnastasio/bvc-database-backups`.
+- **Payments:** never enter payment details or confirm a purchase.
+- Say what you're about to do before a change, so the owner can watch.

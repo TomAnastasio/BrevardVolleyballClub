@@ -1,0 +1,2 @@
+# Container scripts run on Linux; keep LF even on a Windows checkout.
+*.sh text eol=lf

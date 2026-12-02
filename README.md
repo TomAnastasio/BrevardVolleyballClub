@@ -541,7 +541,7 @@ To start it:
 
 ```bash
 cd .devcontainer
-docker compose run --rm claude
+docker compose run --rm --service-ports claude
 ```
 
 The first time, it'll ask you to log in (follow the printed link in your
@@ -556,3 +556,25 @@ On the Windows PC, the container is started from a launch config kept
 reach), and the SSH key it pushes with is held in Bitwarden: Claude can use
 it, but never sees it. Revoke it any time by deleting the deploy key under
 the repo's Settings → Deploy keys.
+
+### Claude's browser
+
+The container runs its own Chromium window that Claude controls (through the
+`browser` tool set up in `.mcp.json`) and that you can watch and use at
+**http://localhost:6080/vnc.html?autoconnect=1&resize=scale** while the
+container is running. Use it like this:
+
+- When a site needs a login, Claude stops and asks. You sign in yourself in
+  that window, so passwords and 2-factor codes never go through Claude.
+- Logins stay saved between sessions. To take away Claude's access to a
+  site, sign out of it in that window.
+- Steps that show a secret (keys, passwords, tokens) are yours to do. The
+  rules Claude follows are in `CLAUDE.md` under "Using the browser."
+- If the page is blank, the container was started without the port. On the
+  `docker compose` route, use the `--service-ports` command above. On the
+  Windows PC, the outside launch config needs port `127.0.0.1:6080:6080`
+  published, and the image has to be rebuilt after a change to
+  `.devcontainer/`.
+- If something breaks, the logs are in `/tmp/browser-logs/` inside the
+  container. Closing the browser window is fine: it reopens within a few
+  seconds.
